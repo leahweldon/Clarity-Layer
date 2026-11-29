@@ -91,6 +91,8 @@ app/src/
 
 **My contribution (Leah Weldon):** the concept grew out of my own experience as a reader, and I pushed for the transparent, rule-based design early on. I set up the repository and built the front-end proof of concept the team developed on (onboarding, document input, the reading workspace and the scrutability side panel), then refined the reader layout, progress tracking and theming.
 
-## Report
+## Report and presentation
 
 The full project report covers the user model, use cases, architecture, adaptive approach and evaluation: **[Clarity-Layer-Final-Report.pdf](docs/Clarity-Layer-Final-Report.pdf)**
+
+The slides from the team's presentation give a shorter overview of the motivation, user model, scrutability design and demo personas: **[Clarity-Layer-Presentation.pdf](docs/Clarity-Layer-Presentation.pdf)**
