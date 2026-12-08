@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/clerk-react";
+import { useAuthSafe } from "./demo";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -7,7 +7,7 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { isSignedIn, isLoaded } = useAuth();
+  const { isSignedIn, isLoaded } = useAuthSafe();
   const navigate = useNavigate();
 
   useEffect(() => {

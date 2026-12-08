@@ -252,7 +252,7 @@ export default function Summary() {
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Brand header */}
         <div className="flex justify-center pt-2">
-          <img src="/logo.png" alt="Clarity Layer" className="h-12 w-auto object-contain" />
+          <img src="logo.png" alt="Clarity Layer" className="h-12 w-auto object-contain" />
         </div>
 
         <div className="text-center space-y-2">
