@@ -13,7 +13,7 @@ import type { DocumentRecord } from "@/shared/api/documents";
 import { documentsLocalApi } from "@/shared/api/documents.local";
 
 // Set up pdf.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "pdf.worker.min.mjs";
 
 const SAMPLE_TEXT = `The neurobiology of reading explains how the brain learns to recognise written symbols.
 
@@ -176,7 +176,7 @@ export default function DocumentUpload() {
       <div className="mx-auto max-w-3xl space-y-6">
         {/* Brand header */}
         <div className="flex justify-center pt-2">
-          <img src="/logo.png" alt="Clarity Layer" className="h-12 w-auto object-contain" />
+          <img src="logo.png" alt="Clarity Layer" className="h-12 w-auto object-contain" />
         </div>
 
         <div className="text-center space-y-2">

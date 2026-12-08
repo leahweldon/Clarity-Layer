@@ -16,7 +16,7 @@ const personas: Persona[] = [
     id: "dyslexia",
     name: "Dyslexia Support",
     description: "Optimized for dyslexia with bionic reading and chunking.",
-    image: "/images/dyslexia.png",
+    image: "images/dyslexia.png",
     preferences: {
       bionicReading: true,
       chunking: true,
@@ -31,7 +31,7 @@ const personas: Persona[] = [
     id: "adhd",
     name: "ADHD Focus",
     description: "Short chunks and prompts to maintain attention.",
-    image: "/images/adhd.png",
+    image: "images/adhd.png",
     preferences: {
       bionicReading: false,
       chunking: true,
@@ -46,7 +46,7 @@ const personas: Persona[] = [
     id: "visual",
     name: "Visual Impairment",
     description: "High contrast and progress indicators.",
-    image: "/images/visual.png",
+    image: "images/visual.png",
     preferences: {
       bionicReading: true,
       chunking: false,
@@ -61,7 +61,7 @@ const personas: Persona[] = [
     id: "general",
     name: "General Learner",
     description: "Balanced settings for everyday reading.",
-    image: "/images/general.png",
+    image: "images/general.png",
     preferences: {
       bionicReading: false,
       chunking: false,

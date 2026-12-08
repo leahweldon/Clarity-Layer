@@ -25,7 +25,7 @@ const PRESETS: Preset[] = [
     id: "default",
     title: "Default",
     desc: "Standard settings for general use.",
-    image: "/images/persona1 .png", // Updated path
+    image: "images/persona1 .png", // Updated path
     patch: {
       readingGoal: "understand",
       supportLevel: "medium",
@@ -44,7 +44,7 @@ const PRESETS: Preset[] = [
     id: "adhd",
     title: "ADHD Focus",
     desc: "Short chunks and prompts to maintain attention.",
-    image: "/images/persona2.png", // Updated path
+    image: "images/persona2.png", // Updated path
     patch: {
       supportLevel: "high",
       chunking: true,
@@ -58,7 +58,7 @@ const PRESETS: Preset[] = [
     id: "dyslexia",
     title: "Dyslexia Support",
     desc: "Optimized for dyslexia with bionic reading and chunking.",
-    image: "/images/persona4.png", // Updated path
+    image: "images/persona4.png", // Updated path
     patch: {
       readingGoal: "understand",
       supportLevel: "high",
@@ -77,7 +77,7 @@ const PRESETS: Preset[] = [
     id: "lowvision",
     title: "Visual Impairment",
     desc: "High contrast and progress indicators.",
-    image: "/images/persona3.png", // Updated path
+    image: "images/persona3.png", // Updated path
     patch: {
       theme: "high-contrast",
       supportLevel: "high",
@@ -165,7 +165,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-background px-4 py-12">
       <div className="mx-auto w-full max-w-3xl space-y-8">
         <div className="flex justify-center pt-2">
-          <img src="/logo.png" alt="Clarity Layer" className="h-16 w-auto object-contain" />
+          <img src="logo.png" alt="Clarity Layer" className="h-16 w-auto object-contain" />
         </div>
 
         <div className="text-center space-y-2">
