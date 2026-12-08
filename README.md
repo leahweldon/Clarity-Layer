@@ -21,6 +21,8 @@ Reading tools tend to offer a zoom button and a dark mode, and leave the reader 
 
 Built by Team Kojack for CS7IS5 Adaptive Applications at Trinity College Dublin (2026).
 
+**[Try the live demo →](https://leahweldon.github.io/Clarity-Layer/)** No account needed; it runs as a guest in your browser.
+
 ## Features
 
 ![Onboarding with live bionic-reading preview and persona presets](docs/assets/onboarding.png)
@@ -56,11 +58,11 @@ React 19 · TypeScript · Vite 7 · Tailwind CSS · shadcn/ui and Radix UI · Re
 
 ## Getting started
 
-Requires Node.js 20.19+ or 22.12+ and a free [Clerk](https://clerk.com) application.
+Requires Node.js 20.19+ or 22.12+. Add a [Clerk](https://clerk.com) publishable key for sign-in, or leave it out to run as a guest demo.
 
 ```bash
 cd app
-cp .env.example .env.local   # add your Clerk publishable key
+cp .env.example .env.local   # Optional: add your Clerk publishable key
 npm install
 npm run dev
 ```
