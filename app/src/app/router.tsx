@@ -1,5 +1,5 @@
 import AppShell from "@/shared/layout/AppShell";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, HashRouter, Route, Routes, Navigate } from "react-router-dom";
 
 import DocumentUpload from "@/features/documents/DocumentUpload";
 import Onboarding from "@/features/onboarding/Onboarding";
@@ -8,6 +8,10 @@ import Summary from "@/features/summary/Summary";
 import SignIn from "@/features/auth/SignIn";
 import ProtectedRoute from "@/features/auth/ProtectedRoute";
 import { useApp } from "@/shared/state/AppContext";
+import { DEMO_MODE } from "@/features/auth/demo";
+
+// GitHub Pages can't rewrite deep links, so the demo uses hash routes.
+const Router = DEMO_MODE ? HashRouter : BrowserRouter;
 
 function RootFlow() {
   const { userName } = useApp();
@@ -19,7 +23,7 @@ function RootFlow() {
 
 export default function AppRouter() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route path="/sign-in/*" element={<SignIn />} />
 
@@ -39,6 +43,6 @@ export default function AppRouter() {
 
         <Route path="*" element={<div className="p-8">Not found</div>} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useUser } from "@clerk/clerk-react";
+import { useUserSafe } from "@/features/auth/demo";
 
 export type ReadingGoal = "skim" | "understand" | "study";
 export type SupportLevel = "low" | "medium" | "high";
@@ -186,7 +186,7 @@ function safeSave(key: string, value: unknown) {
 const Ctx = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useUser();
+  const { user } = useUserSafe();
   const userId = user?.id ?? "anonymous";
 
   const [userName, setUserNameState] = useState("");

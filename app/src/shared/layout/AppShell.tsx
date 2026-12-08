@@ -1,7 +1,7 @@
 import { useApp } from "@/shared/state/AppContext";
 import { useEffect } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useAuth, useUser } from "@clerk/clerk-react";
+import { DEMO_MODE, useAuthSafe, useUserSafe } from "@/features/auth/demo";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Badge } from "@/components/ui/badge";
@@ -10,8 +10,8 @@ import { Menu } from "lucide-react";
 export default function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { signOut } = useAuth();
-  const { user } = useUser();
+  const { signOut } = useAuthSafe();
+  const { user } = useUserSafe();
   const { preferences, userName, session, documentText } = useApp();
 
   const isReaderRoute = location.pathname === "/reader";
@@ -31,7 +31,7 @@ export default function AppShell() {
       <div className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/70">
         <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Clarity Layer" className="h-6 w-auto object-contain" />
+            <img src="logo.png" alt="Clarity Layer" className="h-6 w-auto object-contain" />
           </div>
 
           {isReaderRoute ? (
@@ -63,7 +63,7 @@ export default function AppShell() {
                 <div>
                   <div className="text-xs text-muted-foreground">Signed in as</div>
                   <div className="text-sm font-medium break-all">
-                    {user?.emailAddresses[0]?.emailAddress ?? "Not signed in"}
+                    {DEMO_MODE ? "Guest (demo)" : user?.emailAddresses[0]?.emailAddress ?? "Not signed in"}
                   </div>
                 </div>
 
@@ -71,13 +71,26 @@ export default function AppShell() {
                   <Button variant="outline" size="sm" onClick={() => navigate("/settings")}>
                     Return to settings
                   </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => signOut({ redirectUrl: "/sign-in" })}
-                  >
-                    Sign out
-                  </Button>
+                  {DEMO_MODE ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        localStorage.clear();
+                        window.location.assign(import.meta.env.BASE_URL);
+                      }}
+                    >
+                      Reset demo
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => signOut({ redirectUrl: "/sign-in" })}
+                    >
+                      Sign out
+                    </Button>
+                  )}
                 </div>
               </div>
             </PopoverContent>
